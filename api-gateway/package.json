@@ -1,0 +1,12 @@
+{
+    "name": "api-gateway",
+    "version": "1.0.0",
+    "dependencies": {
+        "@grpc/grpc-js": "^1.10.0",
+        "@grpc/proto-loader": "^0.7.10",
+        "body-parser": "^1.20.2",
+        "cors": "^2.8.5",
+        "express": "^4.19.0",
+        "multer": "^2.0.2"
+    }
+}

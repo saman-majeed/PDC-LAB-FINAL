@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Chat UI</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 400px;
+            background: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            margin-top: 5vh;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        h2 {
+            background: #007bff;
+            color: white;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        /* Chat History Area */
+        #chat-history {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #fff;
+        }
+
+        /* Bubble Styles */
+        .message {
+            max-width: 80%;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .sent {
+            align-self: flex-end;
+            background-color: #007bff;
+            color: white;
+            border-bottom-right-radius: 0;
+        }
+
+        .received {
+            align-self: flex-start;
+            background-color: #e9ecef;
+            color: #333;
+            border-bottom-left-radius: 0;
+        }
+
+        .meta {
+            font-size: 10px;
+            margin-top: 5px;
+            opacity: 0.7;
+            text-align: right;
+            display: block;
+        }
+
+        /* Controls */
+        .controls {
+            padding: 15px;
+            background: #f9f9f9;
+            border-top: 1px solid #ddd;
+        }
+
+        .row {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        input,
+        select,
+        button {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        input {
+            flex: 1;
+        }
+
+        button {
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        button.audio-btn {
+            width: 100%;
+            background: #28a745;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>🌐 Distributed Chat System</h2>
+
+        <div id="chat-history">
+            <div class="message received">
+                Hello! Set your language and start chatting.
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="row">
+                <select id="language" style="flex:1">
+                    <option value="ur">Urdu</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                </select>
+                <button onclick="setLanguage()">Set Lang</button>
+            </div>
+
+            <div class="row">
+                <input type="text" id="textMsg" placeholder="Type a message..." />
+                <button onclick="sendText()">Send</button>
+            </div>
+
+            <div class="row">
+                <button class="audio-btn" onclick="sendAudio()">🎤 Send Audio</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
